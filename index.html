@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Support Automation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginPage" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="logo">📚</div>
+      <h1>Book Support</h1>
+      <p>Automation System · Admin Portal</p>
+      <label>Username</label><input id="username" autocomplete="username" required placeholder="Enter username">
+      <label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+      <button class="primary full" type="submit">Login</button>
+      <small>Demo login: admin / 1234</small>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span>📚</span><div><b>Book Support</b><small>Automation System</small></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="books">▤ <span>All Books</span></button>
+        <button class="nav-item" data-page="stock">▣ <span>Stock Management</span></button>
+        <button class="nav-item" data-page="purchase">🛒 <span>Customer Purchase</span></button>
+        <button class="nav-item" data-page="history">◷ <span>Purchase History</span></button>
+        <button class="nav-item" data-page="report">▥ <span>Sales Report</span></button>
+      </nav>
+      <button id="logoutBtn" class="logout">↪ Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><small>BOOK SHOP MANAGEMENT</small><h2 id="pageTitle">Dashboard</h2></div><div class="admin">👤 <span>Admin</span></div></header>
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><h2>Welcome back, Admin!</h2><p>Here is your book shop overview.</p></div><span>📖</span></div>
+        <div class="stats">
+          <article class="stat"><span>📚</span><small>Total Books</small><strong id="totalBooks">0</strong></article>
+          <article class="stat"><span>📦</span><small>Total Stock</small><strong id="totalStock">0</strong></article>
+          <article class="stat"><span>🧾</span><small>Total Purchases</small><strong id="totalPurchases">0</strong></article>
+          <article class="stat"><span>💰</span><small>Total Sales</small><strong id="totalSales">₹0.00</strong></article>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Quick Actions</h3><button class="primary" data-go="books">Manage Books</button></div><p>Add books, update stock, record customer purchases and view sales reports from the menu.</p></div>
+      </section>
+
+      <section id="booksPage" class="page hidden">
+        <div class="panel">
+          <div class="panel-head"><h3>Book Inventory</h3><button id="addBookBtn" class="primary">＋ Add New Book</button></div>
+          <input id="bookSearch" class="search" placeholder="Search by book name, author or ID...">
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Book Name</th><th>Author</th><th>Price</th><th>Quantity</th><th>Actions</th></tr></thead><tbody id="booksTable"></tbody></table></div>
+          <p id="emptyBooks" class="empty hidden">No books found. Add your first book.</p>
+        </div>
+      </section>
+
+      <section id="stockPage" class="page hidden">
+        <div class="panel"><h3>Stock Management</h3><p class="muted">Add stock or remove available stock for a book.</p>
+          <form id="stockForm" class="form-grid">
+            <label>Book<select id="stockBook" required></select></label>
+            <label>Quantity<input id="stockQty" type="number" min="1" required placeholder="Enter quantity"></label>
+            <label>Action<select id="stockAction"><option value="add">Add Stock</option><option value="remove">Remove Stock</option></select></label>
+            <div class="form-actions"><button class="primary">Update Stock</button></div>
+          </form>
+        </div>
+        <div class="panel"><h3>Current Stock</h3><div class="table-wrap"><table><thead><tr><th>Book</th><th>Available</th><th>Status</th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+      </section>
+
+      <section id="purchasePage" class="page hidden">
+        <div class="panel narrow"><h3>Customer Purchase</h3>
+          <form id="purchaseForm" class="form-grid">
+            <label>Customer Name<input id="customerName" required placeholder="Customer name"></label>
+            <label>Mobile Number<input id="customerMobile" required placeholder="Mobile number"></label>
+            <label>Select Book<select id="purchaseBook" required></select></label>
+            <label>Quantity<input id="purchaseQty" type="number" min="1" required placeholder="Quantity"></label>
+            <div id="purchaseInfo" class="info full-row">Select a book to see its price and stock.</div>
+            <div class="form-actions full-row"><button class="primary">Complete Purchase & Generate Bill</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="historyPage" class="page hidden">
+        <div class="panel"><h3>Purchase History</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Book</th><th>Qty</th><th>Total</th><th>Bill</th></tr></thead><tbody id="historyTable"></tbody></table></div><p id="emptyHistory" class="empty hidden">No purchases recorded yet.</p></div>
+      </section>
+
+      <section id="reportPage" class="page hidden">
+        <div class="stats">
+          <article class="stat"><span>🧾</span><small>Total Transactions</small><strong id="reportTransactions">0</strong></article>
+          <article class="stat"><span>📚</span><small>Books Sold</small><strong id="reportUnits">0</strong></article>
+          <article class="stat"><span>💰</span><small>Total Revenue</small><strong id="reportRevenue">₹0.00</strong></article>
+        </div>
+        <div class="panel"><h3>Sales Summary</h3><p id="reportSummary" class="muted">No sales recorded yet.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="bookDialog">
+    <form id="bookForm" method="dialog" class="dialog-card">
+      <div class="panel-head"><h3 id="dialogTitle">Add New Book</h3><button type="button" id="closeDialog" class="icon-btn">✕</button></div>
+      <input id="editOriginalId" type="hidden">
+      <label>Book ID<input id="bookId" type="number" min="1" required></label>
+      <label>Book Name<input id="bookName" required maxlength="49"></label>
+      <label>Author Name<input id="bookAuthor" required maxlength="49"></label>
+      <label>Price (₹)<input id="bookPrice" type="number" min="0" step="0.01" required></label>
+      <label>Quantity<input id="bookQty" type="number" min="0" required></label>
+      <button class="primary full">Save Book</button>
+    </form>
+  </dialog>
+  <dialog id="billDialog"><div class="bill-card"><div class="panel-head"><h3>Purchase Bill</h3><button id="closeBill" class="icon-btn">✕</button></div><div id="billContent"></div><button id="printBill" class="primary full">Print Bill</button></div></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
